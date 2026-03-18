@@ -3,14 +3,14 @@ pipeline {
 
     tools {
         maven 'Maven3'   // Name configured in Jenkins (Global Tool Config)
-        jdk 'JDK11'
+        jdk 'JDK17'
     }
 
     stages {
 
         stage('Checkout Code') {
             steps {
-                git 'https://github.com/your-username/your-repo.git'
+                git 'https://github.com/2025harshjoshi/jenkins_file.git'
             }
         }
 
