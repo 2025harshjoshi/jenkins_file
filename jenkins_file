@@ -1,22 +1,44 @@
 pipeline {
-    // Make sure this label exactly matches your Jenkins slave node name
-    agent { 
-        label 'master-node1' 
+    agent { label 'maven-node' }   // use your node label here
+
+    tools {
+        maven 'Maven3'   // Name configured in Jenkins (Global Tool Config)
+        jdk 'JDK11'
     }
-    
+
     stages {
-        stage('Checkout') {
+
+        stage('Checkout Code') {
             steps {
-                // This checks out your code from GitHub
-                checkout scm
+                git 'https://github.com/your-username/your-repo.git'
             }
         }
-        
-        stage('Maven Build') {
+
+        stage('Build') {
             steps {
-                // This runs the Maven build on the Windows slave node
-                bat 'mvn clean install'
+                sh 'mvn clean compile'
             }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'mvn test'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                sh 'mvn package'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build Successful!'
+        }
+        failure {
+            echo 'Build Failed!'
         }
     }
 }
