@@ -1,0 +1,22 @@
+pipeline {
+    // Make sure this label exactly matches your Jenkins slave node name
+    agent { 
+        label 'master-node1' 
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                // This checks out your code from GitHub
+                checkout scm
+            }
+        }
+        
+        stage('Maven Build') {
+            steps {
+                // This runs the Maven build on the Windows slave node
+                bat 'mvn clean install'
+            }
+        }
+    }
+}
