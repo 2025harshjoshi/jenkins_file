@@ -1,5 +1,5 @@
 pipeline {
-    agent { label 'maven-node' }   // use your node label here
+    agent { label 'master-node1' }   // use your node label here
 
     tools {
         maven 'Maven3'   // Name configured in Jenkins (Global Tool Config)
